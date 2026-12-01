@@ -4,11 +4,15 @@
    1. Design Tokens & CSS Variables
    ========================================== */
 :root {
-  --app-font: appFont, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --app-spacing: 10px;
-  --app-border-color: rgba(0, 0, 0, 0.15);
-  --app-radius: 6px;
-  --app-bg-surface: #ffffff;
+    --app-font: appFont, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --app-spacing: 10px;
+    --app-border-color: rgba(0, 0, 0, 0.15);
+    --app-radius: 6px;
+    --app-bg-surface: #ffffff;
+
+    --primary-color: #94a3b8;
+    --primary-hover: #64748b;
+    --primary-active: #475569;
 }
 
 /* ==========================================
@@ -207,11 +211,29 @@ a {
   padding-left: var(--app-spacing);
 }
 
-.saveBtn {
-    padding: 4px 20px;
-    min-width: 100px;
+.footBtn, .saveBtn {
     min-height: 38px;
+    min-width: 100px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 1px solid var(--primary-color);
     border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+        background-color: var(--primary-hover);
+    }
+
+    &:active {
+        background-color: var(--primary-active);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 }
 
 /* ==========================================

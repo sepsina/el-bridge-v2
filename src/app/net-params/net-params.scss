@@ -1,0 +1,22 @@
+:host {
+    display: flex;
+    flex-direction: column; /* Ensures proper vertical stacking */
+    max-height: 80%;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.row-center, .center-center {
+  justify-content: space-between;
+
+}
+
+input.unread {
+    opacity: 0.6;
+    font-style: italic;
+}
+
+#netKey {
+    width: 180px;
+    box-sizing: border-box;
+}

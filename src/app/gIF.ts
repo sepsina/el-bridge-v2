@@ -270,6 +270,19 @@ export interface units_t {
     units: number;
 }
 
+export interface nwkParams_t {
+    key: string;
+    address: number;
+    ch: number;
+}
+
+export interface rdKeys_t {
+    status: number;
+    nwkKey: string;
+    panId: number;
+    nwkCh: number;
+}
+
 export class rwBuf_t {
 
     rdIdx!: number;

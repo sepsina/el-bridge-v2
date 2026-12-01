@@ -47,6 +47,7 @@
                 title="Request USB Device">
             <i class="fa fa-usb"></i>
         </button>
+
         <button class="btn"
                 (click)="editThermostats()"
                 title="Edit Thermostats">
@@ -61,6 +62,12 @@
                 (click)="chooseBackground()"
                 title="Change Floor Plan Image">
             <i class="fa fa-picture-o"></i>
+        </button>
+        <button class="btn"
+                [disabled]="!usb.valid_dev_flag()"
+                (click)="netParamsDlg()"
+                title="Network Parameters">
+            <i class="fa fa-cog"></i>
         </button>
 
         <div class="sidebar-divider"></div>

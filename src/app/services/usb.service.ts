@@ -1,6 +1,7 @@
 import { Service, inject, signal, computed, effect, untracked, OnDestroy } from '@angular/core';
 import { StorageService } from './storage.service';
 import { UtilsService } from './utils.service';
+import { Globals } from './globals';
 
 import * as gConst from '../gConst';
 import * as gIF from '../gIF';
@@ -44,6 +45,7 @@ export class UsbService implements OnDestroy {
 
     storage = inject(StorageService);
     utils = inject(UtilsService);
+    globals = inject(Globals);
 
     constructor() {
 
@@ -526,6 +528,40 @@ export class UsbService implements OnDestroy {
 
                     const msg = `report -> partNum: ${this.partNumToName(devRep.partNum)}, addr: ${devRep.addr}`;
                     this.utils.sendMsg(msg, 'blue', 7);
+                }
+                break;
+
+                case gConst.USB_NWK_PARAMS_RSP: {
+                    const keyCodes = Array.from({ length: 16 }, () => this.rwBuf.read_uint8())
+                        .filter(code => code !== 0);
+
+                    const params: gIF.nwkParams_t = {
+                        key: String.fromCharCode(...keyCodes),
+                        address: this.rwBuf.read_uint8(),
+                        ch: this.rwBuf.read_uint8()
+                    };
+
+                    this.globals.nwk_params.set(params);
+                }
+                break;
+
+                case gConst.USB_NODE_PARAMS_RSP: {
+                    const offset = usbMsg.data.byteOffset + this.rwBuf.rdIdx;
+                    const length = usbMsg.data.byteLength - this.rwBuf.rdIdx;
+
+                    if(length > 0) {
+                        // Slices off the 1-byte msgType header and clones the buffer
+                        const payload = new DataView(
+                            usbMsg.data.buffer.slice(offset, offset + length)
+                        );
+                        this.globals.node_params.set(payload);
+                    }
+                }
+                break;
+
+                case gConst.USB_PART_NUM_RSP: {
+                    const partNum = this.rwBuf.read_uint16_LE();
+                    this.globals.part_num.set(partNum);
                 }
                 break;
             }

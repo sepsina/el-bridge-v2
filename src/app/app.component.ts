@@ -592,6 +592,23 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     /***********************************************************************************************
+     * @fn          netParamsDlg
+     *
+     * @brief
+     *
+     */
+    async netParamsDlg() {
+
+        const { NetParams } = await import('./net-params/net-params');
+        const dlgRef = this.dialog.open(NetParams, {
+            restoreFocus: false,
+        });
+        dlgRef.closed.subscribe((data)=>{
+            console.log(`net params dlg data: ${data}`);
+        });
+    }
+
+    /***********************************************************************************************
      * fn          onResize
      *
      * brief

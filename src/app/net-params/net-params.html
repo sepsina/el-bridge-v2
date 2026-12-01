@@ -1,0 +1,59 @@
+<div cdkDrag
+     cdkDragRootElement="#net-dlg"
+     cdkDragBoundary=".cdk-overlay-container">
+
+    <div class="row-right dlg-header">
+        <div class="row-left dlg-title" cdkDragHandle>
+            {{title()}}
+        </div>
+        <button (click)="close()">
+            <i class="fa fa-times"></i>
+        </button>
+    </div>
+
+    <div class="dlg-body">
+        <div class="row-left">
+            <label for="netKey">key (16 chars):</label>
+            <input #netKey
+                   id="netKey"
+                   type="text"
+                   [formField]="netForm.key"
+                   (keydown.enter)="netKey.blur()"
+                   [class.unread]="!isRead()"
+                   [class.is-invalid]="netForm.key().invalid()">
+
+        </div>
+
+        <div class="row-left">
+            <label>{{addrLbl()}}</label>
+            <input
+                #address
+                id="address"
+                type="number"
+                [formField]="netForm.address"
+                (keydown.enter)="address.blur()"
+                [class.unread]="!isRead()"
+                [class.is-invalid]="netForm.address().invalid()">
+        </div>
+        <div class="row-left">
+            <label>channel (11-26)</label>
+            <input
+                #channel
+                id="channel"
+                type="number"
+                [formField]="netForm.channel"
+                (keydown.enter)="channel.blur()"
+                [class.unread]="!isRead()"
+                [class.is-invalid]="netForm.channel().invalid()">
+        </div>
+    </div>
+
+    <div class="row-center dlg-footer">
+        <button class="footBtn" (click)="getNwkParams()">
+            read
+        </button>
+        <button class="footBtn" [disabled]="netForm().invalid()" (click)="setNwkParams()">
+            save
+        </button>
+    </div>
+</div>
